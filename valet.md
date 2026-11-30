@@ -1,5 +1,5 @@
 ---
-git: 5e0a0edf75ca5f9ec60a27cece58fa9997958335
+git: 799d5cd051970850e2f070d93c36d4b21d97acb3
 ---
 # Laravel Valet
 
@@ -315,7 +315,7 @@ valet set-ngrok-token YOUR_TOKEN_HERE
 <a name="sharing-sites-via-expose"></a>
 #### Відкриття сайтів через Expose
 
-Щоб відкрити сайт через Expose, вам треба [створити обліковий запис Expose](https://expose.dev/register) та [автентифікуватися в Expose через свій токен](https://expose.dev/docs/getting-started/getting-your-token).
+Щоб відкрити сайт через Expose, вам треба [створити обліковий запис Expose](https://expose.dev/register) та [автентифікуватися в Expose через свій токен](https://expose.dev/docs/getting-started/authentication).
 
 Інформацію про додаткові параметри командного рядка, які він підтримує, шукайте в [документації Expose](https://expose.dev/docs).
 
