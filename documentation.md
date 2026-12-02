@@ -1,5 +1,5 @@
 ---
-git: 5e0a0edf75ca5f9ec60a27cece58fa9997958335
+git: dbb3ba7baa7fb6f646e0d183682182ffa92858af
 ---
 - ## Пролог
     - [Нотатки релізу](/docs/{{version}}/releases)
@@ -80,9 +80,12 @@ git: 5e0a0edf75ca5f9ec60a27cece58fa9997958335
     - [Серіалізація](/docs/{{version}}/eloquent-serialization)
     - [Фабрики](/docs/{{version}}/eloquent-factories)
 - ## AI
+    - [Початок роботи](/docs/{{version}}/ai-getting-started)
     - [AI SDK](/docs/{{version}}/ai-sdk)
+    - [Converse](/docs/{{version}}/converse)
     - [MCP](/docs/{{version}}/mcp)
     - [Boost](/docs/{{version}}/boost)
+    - [Agent Kit](/docs/{{version}}/agent-kit)
 - ## Тестування
     - [Початок роботи](/docs/{{version}}/testing)
     - [HTTP-тести](/docs/{{version}}/http-tests)

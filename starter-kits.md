@@ -1,5 +1,5 @@
 ---
-git: bb48eb2a640f8f91dc6f2452dd3c84a2d4d5a52c
+git: dbb3ba7baa7fb6f646e0d183682182ffa92858af
 ---
 # Стартові набори
 
@@ -37,13 +37,17 @@ git: bb48eb2a640f8f91dc6f2452dd3c84a2d4d5a52c
 <a name="creating-an-application"></a>
 ## Створення застосунку за допомогою стартового набору
 
-Щоб створити новий застосунок Laravel за допомогою одного з наших стартових наборів, спершу [встановіть PHP та CLI-інструмент Laravel](/docs/{{version}}/installation#installing-php). Якщо PHP і Composer уже встановлені, ви можете встановити CLI-інструмент інсталятора Laravel через Composer:
+Щоб створити новий застосунок Laravel за допомогою одного з наших стартових наборів, спершу [встановіть PHP та Laravel CLI](/docs/{{version}}/installation#installing-php). Якщо PHP і Composer уже встановлені, ви можете встановити Laravel CLI напряму:
 
-```shell
-composer global require laravel/installer
+```shell tab=macOS / Linux
+curl -fsSL https://laravel.com/install.sh | sh
 ```
 
-Далі створіть новий застосунок Laravel за допомогою CLI інсталятора Laravel. Інсталятор запропонує обрати бажаний стартовий набір:
+```powershell tab=Windows PowerShell
+powershell -ExecutionPolicy Bypass -c "irm https://laravel.com/install.ps1 | iex"
+```
+
+Далі створіть новий застосунок Laravel за допомогою Laravel CLI. CLI запропонує обрати мову та бажаний стартовий набір:
 
 ```shell
 laravel new my-app
