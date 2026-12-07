@@ -1,5 +1,5 @@
 ---
-git: 8395f2aa9fbc716b64e65846daf634b6c17ea97f
+git: 684b0690a0e130679760bed789d7eae83987f6ab
 ---
 # Валідація
 
@@ -3092,7 +3092,7 @@ Password::defaults(function () {
 <a name="deriving-rules-from-json-schemas"></a>
 ## Виведення правил із JSON Schema
 
-Якщо ваш застосунок описує схеми даних за допомогою конструктора [JSON Schema](/docs/{{version}}/ai-sdk#tool-input-schemas) від Laravel або «сирих» визначень JSON Schema (наприклад, вхідні дані інструментів у [Laravel MCP](/docs/{{version}}/mcp#tool-input-schemas)), ви можете скористатися методом `JsonSchema::rules`, щоб автоматично вивести правила валідації Laravel зі схеми об'єкта:
+Якщо ваш застосунок описує схеми даних за допомогою конструктора [JSON Schema](/docs/{{version}}/ai-sdk#tools) від Laravel або «сирих» визначень JSON Schema (наприклад, вхідні дані інструментів у [Laravel MCP](/docs/{{version}}/mcp#tool-input-schemas)), ви можете скористатися методом `JsonSchema::rules`, щоб автоматично вивести правила валідації Laravel зі схеми об'єкта:
 
 ```php
 use Illuminate\JsonSchema\JsonSchema;

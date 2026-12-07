@@ -1,5 +1,5 @@
 ---
-git: 572314820aa4da505c8b5472a04908c3a9c14ec0
+git: 684b0690a0e130679760bed789d7eae83987f6ab
 ---
 # Eloquent: зв'язки
 
@@ -939,6 +939,9 @@ return $this->belongsToMany(Podcast::class)
     ->wherePivotNotNull('expired_at');
 ```
 
+> [!NOTE]
+> Коли ви фільтруєте за значенням pivot, яке надходить від користувача, завжди вказуйте оператор явно: `->wherePivot('invite_code', '=', $code)`.
+
 Метод `wherePivot` додає до запиту обмеження where, але не додає вказаного значення під час створення нових моделей через визначений зв'язок. Якщо вам потрібно і робити запити, і створювати зв'язки з певним значенням pivot, скористайтеся методом `withPivotValue`:
 
 ```php
@@ -1720,13 +1723,20 @@ use App\Models\Post;
 $posts = Post::whereRelation('comments', 'is_approved', false)->get();
 ```
 
-Звісно, як і у викликах методу `where` конструктора запитів, ви можете вказати оператор:
+Ви також можете вказати оператор:
 
 ```php
 $posts = Post::whereRelation(
     'comments', 'created_at', '>=', now()->minus(hours: 1)
 )->get();
 ```
+
+> [!WARNING]
+> На відміну від методу `where` конструктора запитів, коли оператор не вказано, методи `whereRelation`, `orWhereRelation`, `whereMorphRelation` та `orWhereMorphRelation` можуть інтерпретувати значення на кшталт `<>` як оператор. Коли значення надходить від користувача, завжди вказуйте оператор явно:
+>
+> ```php
+> $posts = Post::whereRelation('comments', 'author_id', '=', $request->input('author'))->get();
+> ```
 
 <a name="querying-relationship-absence"></a>
 ### Запити за відсутністю зв'язку

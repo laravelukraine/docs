@@ -1,5 +1,5 @@
 ---
-git: dbb3ba7baa7fb6f646e0d183682182ffa92858af
+git: 684b0690a0e130679760bed789d7eae83987f6ab
 ---
 # Стартові набори
 
@@ -10,6 +10,7 @@ git: dbb3ba7baa7fb6f646e0d183682182ffa92858af
     - [Svelte](#svelte)
     - [Vue](#vue)
     - [Livewire](#livewire)
+    - [Agent Kit](#agent-kit)
 - [Налаштування стартового набору](#starter-kit-customization)
     - [React](#react-customization)
     - [Svelte](#svelte-customization)
@@ -101,6 +102,15 @@ Inertia дозволяє створювати сучасні односторі�
 Livewire - це потужний спосіб створювати динамічні реактивні інтерфейси, використовуючи лише PHP. Він чудово підходить командам, які здебільшого працюють із шаблонами Blade і шукають простішу альтернативу SPA-фреймворкам на JavaScript, як-от React, Svelte і Vue.
 
 Стартовий набір Livewire використовує Livewire, Tailwind і бібліотеку компонентів [Flux UI](https://fluxui.dev).
+
+<a name="agent-kit"></a>
+### Agent Kit
+
+[Agent Kit](/docs/{{version}}/agent-kit) - це стартовий набір для створення AI-агентів, які працюють у Slack, Telegram та GitHub. На відміну від інших стартових наборів, він не містить вебфронтенду чи автентифікації користувачів. Створити застосунок на основі Agent Kit можна за допомогою Composer:
+
+```shell
+composer create-project laravel/agent-kit my-agent
+```
 
 <a name="starter-kit-customization"></a>
 ## Налаштування стартового набору
