@@ -1,5 +1,5 @@
 ---
-git: bb48eb2a640f8f91dc6f2452dd3c84a2d4d5a52c
+git: 684b0690a0e130679760bed789d7eae83987f6ab
 ---
 # Стартові набори
 
@@ -10,6 +10,7 @@ git: bb48eb2a640f8f91dc6f2452dd3c84a2d4d5a52c
     - [Svelte](#svelte)
     - [Vue](#vue)
     - [Livewire](#livewire)
+    - [Agent Kit](#agent-kit)
 - [Налаштування стартового набору](#starter-kit-customization)
     - [React](#react-customization)
     - [Svelte](#svelte-customization)
@@ -37,13 +38,17 @@ git: bb48eb2a640f8f91dc6f2452dd3c84a2d4d5a52c
 <a name="creating-an-application"></a>
 ## Створення застосунку за допомогою стартового набору
 
-Щоб створити новий застосунок Laravel за допомогою одного з наших стартових наборів, спершу [встановіть PHP та CLI-інструмент Laravel](/docs/{{version}}/installation#installing-php). Якщо PHP і Composer уже встановлені, ви можете встановити CLI-інструмент інсталятора Laravel через Composer:
+Щоб створити новий застосунок Laravel за допомогою одного з наших стартових наборів, спершу [встановіть PHP та Laravel CLI](/docs/{{version}}/installation#installing-php). Якщо PHP і Composer уже встановлені, ви можете встановити Laravel CLI напряму:
 
-```shell
-composer global require laravel/installer
+```shell tab=macOS / Linux
+curl -fsSL https://laravel.com/install.sh | sh
 ```
 
-Далі створіть новий застосунок Laravel за допомогою CLI інсталятора Laravel. Інсталятор запропонує обрати бажаний стартовий набір:
+```powershell tab=Windows PowerShell
+powershell -ExecutionPolicy Bypass -c "irm https://laravel.com/install.ps1 | iex"
+```
+
+Далі створіть новий застосунок Laravel за допомогою Laravel CLI. CLI запропонує обрати мову та бажаний стартовий набір:
 
 ```shell
 laravel new my-app
@@ -97,6 +102,15 @@ Inertia дозволяє створювати сучасні односторі�
 Livewire - це потужний спосіб створювати динамічні реактивні інтерфейси, використовуючи лише PHP. Він чудово підходить командам, які здебільшого працюють із шаблонами Blade і шукають простішу альтернативу SPA-фреймворкам на JavaScript, як-от React, Svelte і Vue.
 
 Стартовий набір Livewire використовує Livewire, Tailwind і бібліотеку компонентів [Flux UI](https://fluxui.dev).
+
+<a name="agent-kit"></a>
+### Agent Kit
+
+[Agent Kit](/docs/{{version}}/agent-kit) - це стартовий набір для створення AI-агентів, які працюють у Slack, Telegram та GitHub. На відміну від інших стартових наборів, він не містить вебфронтенду чи автентифікації користувачів. Створити застосунок на основі Agent Kit можна за допомогою Composer:
+
+```shell
+composer create-project laravel/agent-kit my-agent
+```
 
 <a name="starter-kit-customization"></a>
 ## Налаштування стартового набору
