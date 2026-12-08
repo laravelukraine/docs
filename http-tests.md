@@ -1665,7 +1665,7 @@ $response->assertStreamed();
 <a name="assert-not-streamed"></a>
 #### assertNotStreamed
 
-Переконайтеся, що відповідь не була потоковою:
+Перевіряє, що відповідь не була потоковою:
 
 ```php
 $response->assertNotStreamed();
@@ -1683,7 +1683,7 @@ $response->assertStreamedContent($value);
 <a name="assert-streamed-json-content"></a>
 #### assertStreamedJsonContent
 
-Переконайтеся, що наведені дані збігаються з вмістом стримінгової JSON-відповіді:
+Перевіряє, що задані дані збігаються з вмістом потокової JSON-відповіді:
 
 ```php
 $response->assertStreamedJsonContent($value);
@@ -1775,7 +1775,7 @@ $response->assertRedirectContains($string);
 <a name="assert-redirect-to-action"></a>
 #### assertRedirectToAction
 
-Переконайтеся, що відповідь є перенаправленням на вказану [дію контролера](/docs/{{version}}/controllers):
+Перевіряє, що відповідь є перенаправленням на вказану [дію контролера](/docs/{{version}}/controllers):
 
 ```php
 $response->assertRedirectToAction($name, parameters: []);
