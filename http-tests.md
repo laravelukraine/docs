@@ -1,5 +1,5 @@
 ---
-git: b6c6fc10d6904feec3081664ce82c6c936bdf730
+git: 3106604fb4a4a4c3c55dd6ffa63c47ea29f5ac14
 ---
 # Тестування HTTP
 
@@ -1089,7 +1089,9 @@ class BasicTest extends TestCase
 [assertContent](#assert-content)
 [assertNoContent](#assert-no-content)
 [assertStreamed](#assert-streamed)
+[assertNotStreamed](#assert-not-streamed)
 [assertStreamedContent](#assert-streamed-content)
+[assertStreamedJsonContent](#assert-streamed-json-content)
 [assertNotFound](#assert-not-found)
 [assertOk](#assert-ok)
 [assertPaymentRequired](#assert-payment-required)
@@ -1099,6 +1101,7 @@ class BasicTest extends TestCase
 [assertRedirectBackWithErrors](#assert-redirect-back-with-errors)
 [assertRedirectBackWithoutErrors](#assert-redirect-back-without-errors)
 [assertRedirectContains](#assert-redirect-contains)
+[assertRedirectToAction](#assert-redirect-to-action)
 [assertRedirectToRoute](#assert-redirect-to-route)
 [assertRedirectToSignedRoute](#assert-redirect-to-signed-route)
 [assertRequestTimeout](#assert-request-timeout)
@@ -1655,7 +1658,18 @@ $response->assertNoContent($status = 204);
 
 Перевіряє, що відповідь була потоковою:
 
-    $response->assertStreamed();
+```php
+$response->assertStreamed();
+```
+
+<a name="assert-not-streamed"></a>
+#### assertNotStreamed
+
+Переконайтеся, що відповідь не була потоковою:
+
+```php
+$response->assertNotStreamed();
+```
 
 <a name="assert-streamed-content"></a>
 #### assertStreamedContent
@@ -1664,6 +1678,15 @@ $response->assertNoContent($status = 204);
 
 ```php
 $response->assertStreamedContent($value);
+```
+
+<a name="assert-streamed-json-content"></a>
+#### assertStreamedJsonContent
+
+Переконайтеся, що наведені дані збігаються з вмістом стримінгової JSON-відповіді:
+
+```php
+$response->assertStreamedJsonContent($value);
 ```
 
 <a name="assert-not-found"></a>
@@ -1747,6 +1770,15 @@ $response->assertRedirectBackWithoutErrors();
 
 ```php
 $response->assertRedirectContains($string);
+```
+
+<a name="assert-redirect-to-action"></a>
+#### assertRedirectToAction
+
+Переконайтеся, що відповідь є перенаправленням на вказану [дію контролера](/docs/{{version}}/controllers):
+
+```php
+$response->assertRedirectToAction($name, parameters: []);
 ```
 
 <a name="assert-redirect-to-route"></a>
