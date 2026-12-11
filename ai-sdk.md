@@ -1,5 +1,5 @@
 ---
-git: 684b0690a0e130679760bed789d7eae83987f6ab
+git: 870c7a27f3880a6a5c66faac2836be2623161bd7
 ---
 # Laravel AI SDK
 
@@ -50,6 +50,7 @@ git: 684b0690a0e130679760bed789d7eae83987f6ab
     - [Використання збережених файлів у розмовах](#using-stored-files-in-conversations)
 - [Векторні сховища](#vector-stores)
     - [Додавання файлів до сховищ](#adding-files-to-stores)
+    - [Перегляд документів сховища](#listing-store-documents)
 - [Використання токенів](#usage)
 - [Резервні провайдери](#failover)
 - [Тестування](#testing)
@@ -3199,6 +3200,42 @@ $store->remove('file_id');
 $store->remove('file_abc123', deleteFile: true);
 ```
 
+<a name="listing-store-documents"></a>
+### Перегляд документів сховища
+
+**Підтримувані провайдери:** OpenAI, Azure, Gemini
+
+Щоб отримати список документів сховища, скористайтеся методом `documents`. Цей метод повертає [ліниву колекцію](/docs/{{version}}/collections#lazy-collections), тож кожна сторінка документів запитується в провайдера лише тоді, коли ви доходите до неї під час ітерації:
+
+```php
+use Laravel\Ai\Stores;
+
+$store = Stores::get('store_id');
+
+foreach ($store->documents() as $document) {
+    $document->id;
+    $document->fileId;
+    $document->status;
+    $document->metadata;
+}
+```
+
+Властивість `status` містить значення enum `Laravel\Ai\Enums\StoreDocumentStatus`: `Completed`, `Pending` або `Failed`, а якщо провайдер не повідомляє статус - `null`. Метод `completed` дозволяє дізнатися, чи завершив провайдер обробку документа. Усі метадані, додані разом із файлом, повертаються у вигляді масиву.
+
+ID документа не завжди збігається з ID файлу, з якого його створено, тому до методу `remove` слід передавати сам документ або його `id`. Gemini не повертає ID початкового файлу, тож для сховищ Gemini властивість `fileId` матиме значення `null`.
+
+Оскільки видалення документів змінює сторінки, які повертає провайдер, документи для видалення слід спершу зібрати методом `collect`, а вже потім видаляти:
+
+```php
+use Laravel\Ai\Enums\StoreDocumentStatus;
+use Laravel\Ai\Responses\Data\StoreDocument;
+
+$store->documents()
+    ->filter(fn (StoreDocument $document) => $document->status === StoreDocumentStatus::Failed)
+    ->collect()
+    ->each(fn (StoreDocument $document) => $store->remove($document));
+```
+
 <a name="usage"></a>
 ## Використання токенів
 
@@ -3855,6 +3892,21 @@ $store->add(Document::fromString('Hello, World!', 'text/plain')->as('hello.txt')
 
 $store->assertAdded(fn (StorableFile $file) => $file->name() === 'hello.txt');
 $store->assertAdded(fn (StorableFile $file) => $file->content() === 'Hello, World!');
+```
+
+Коли операції зі сховищами підроблено, файли, додані до сховища, повертаються методом `documents` цього сховища, а видалені файли - ні. Ви також можете заповнити підроблене сховище документами за допомогою методу `withDocuments`, який приймає ID файлів або екземпляри `StoreDocument`:
+
+```php
+use Laravel\Ai\Enums\StoreDocumentStatus;
+use Laravel\Ai\Responses\Data\StoreDocument;
+use Laravel\Ai\Stores;
+
+Stores::fake()->withDocuments('store_id', [
+    'file_id',
+    new StoreDocument('document_id', status: StoreDocumentStatus::Pending),
+]);
+
+$documents = Stores::get('store_id')->documents();
 ```
 
 <a name="events"></a>
