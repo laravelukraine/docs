@@ -706,7 +706,7 @@ public function handle(Request $request): array
 <a name="embedded-resource-responses"></a>
 #### Відповіді з вбудованим ресурсом
 
-`Tools` і `prompts` можуть вбудовувати вміст ресурсу прямо у свою відповідь за допомогою методу `embeddedResource`. URI, MIME-тип, анотації та вміст беруться з методу `handle` ресурсу, тому AI-клієнт отримує той самий вміст, що й під час читання ресурсу, але без окремого запиту:
+Інструменти та промпти можуть вбудовувати вміст ресурсу прямо у свою відповідь за допомогою методу `embeddedResource`. URI, MIME-тип, анотації та вміст беруться з методу `handle` ресурсу, тому AI-клієнт отримує той самий вміст, що й під час читання ресурсу, але без окремого запиту:
 
 ```php
 return Response::embeddedResource(WeatherGuidelinesResource::class);
@@ -1896,7 +1896,7 @@ public function handle(Request $request): Response
 
 Об'єкти можливостей, оголошені як масиви (включно з порожніми об'єктами, як-от `['sampling' => ['tools' => []]]`), вважаються `true`. Булеві прапорці можливостей повертаються так, як їх оголошено, тож `['roots' => ['listChanged' => true]]` повертає `true` для `roots.listChanged`, а `['sampling' => ['enabled' => false]]` повертає `false` для `sampling.enabled`.
 
-Оскільки ідентифікатори розширень, як-от `io.modelcontextprotocol/ui`, містять крапки, для перевірки того, чи оголосив клієнт розширення, слід використовувати метод `clientSupportsExtension`. Цей метод приймає випадок `Laravel\Mcp\Enums\Extension` або рядок з ідентифікатором розширення:
+Оскільки ідентифікатори розширень, як-от `io.modelcontextprotocol/ui`, містять крапки, для перевірки того, чи оголосив клієнт розширення, слід використовувати метод `clientSupportsExtension`. Цей метод приймає випадок enum `Laravel\Mcp\Enums\Extension` або рядок з ідентифікатором розширення:
 
 ```php
 use Laravel\Mcp\Enums\Extension;
