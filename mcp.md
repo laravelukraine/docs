@@ -1,5 +1,5 @@
 ---
-git: 979ff634934a8190ac29886bb15b1ed7ed2d228c
+git: 8489e646e7a3df73faf587cfb1d9d63e8831b28f
 ---
 # Laravel MCP
 
@@ -344,7 +344,7 @@ class WeatherServer extends Server
 <a name="tool-name-title-description"></a>
 #### Ім'я, заголовок і опис інструмента
 
-За замовчуванням ім'я та заголовок інструмента виводяться з імені класу. Наприклад, `CurrentWeatherTool` матиме ім'я `current-weather` і заголовок `Current Weather Tool`. Ви можете змінити ці значення атрибутами `Name` і `Title`:
+За замовчуванням ім'я та заголовок інструмента виводяться з імені класу. Наприклад, `CurrentWeatherTool` матиме ім'я `current-weather-tool` і заголовок `Current Weather Tool`. Ви можете змінити ці значення атрибутами `Name` і `Title`:
 
 ```php
 use Laravel\Mcp\Server\Attributes\Name;
@@ -873,7 +873,7 @@ class WeatherServer extends Server
 <a name="prompt-name-title-and-description"></a>
 #### Ім'я, заголовок і опис промпта
 
-За замовчуванням ім'я та заголовок промпта виводяться з імені класу. Наприклад, `DescribeWeatherPrompt` матиме ім'я `describe-weather` і заголовок `Describe Weather Prompt`. Ви можете змінити ці значення атрибутами `Name` і `Title`:
+За замовчуванням ім'я та заголовок промпта виводяться з імені класу. Наприклад, `DescribeWeatherPrompt` матиме ім'я `describe-weather-prompt` і заголовок `Describe Weather Prompt`. Ви можете змінити ці значення атрибутами `Name` і `Title`:
 
 ```php
 use Laravel\Mcp\Server\Attributes\Name;
@@ -1137,7 +1137,7 @@ class WeatherServer extends Server
 <a name="resource-name-title-and-description"></a>
 #### Ім'я, заголовок і опис ресурсу
 
-За замовчуванням ім'я та заголовок ресурсу виводяться з імені класу. Наприклад, `WeatherGuidelinesResource` матиме ім'я `weather-guidelines` і заголовок `Weather Guidelines Resource`. Ви можете змінити ці значення атрибутами `Name` і `Title`:
+За замовчуванням ім'я та заголовок ресурсу виводяться з імені класу. Наприклад, `WeatherGuidelinesResource` матиме ім'я `weather-guidelines-resource` і заголовок `Weather Guidelines Resource`. Ви можете змінити ці значення атрибутами `Name` і `Title`:
 
 ```php
 use Laravel\Mcp\Server\Attributes\Name;
@@ -1274,7 +1274,7 @@ class UserProfileResource extends Resource implements HasUriTemplate
 
 Кожен ресурс ідентифікується унікальним URI і має пов'язаний MIME-тип, який допомагає AI-клієнтам зрозуміти формат ресурсу.
 
-За замовчуванням URI ресурсу генерується на основі його імені, тож `WeatherGuidelinesResource` матиме URI `weather://resources/weather-guidelines`. MIME-тип за замовчуванням - `text/plain`.
+За замовчуванням URI ресурсу генерується на основі його імені, тож `WeatherGuidelinesResource` матиме URI `file://resources/weather-guidelines-resource`. MIME-тип за замовчуванням - `text/plain`.
 
 Ви можете змінити ці значення атрибутами `Uri` і `MimeType`:
 
@@ -2527,7 +2527,7 @@ $response->assertErrorCode(-32021, [
 Ви можете стверджувати, що відповідь містить певні метадані, методами `assertName()`, `assertTitle()` та `assertDescription()`:
 
 ```php
-$response->assertName('current-weather');
+$response->assertName('current-weather-tool');
 $response->assertTitle('Current Weather Tool');
 $response->assertDescription('Fetches the current weather forecast for a specified location.');
 ```

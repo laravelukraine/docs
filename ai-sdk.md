@@ -1,5 +1,5 @@
 ---
-git: 870c7a27f3880a6a5c66faac2836be2623161bd7
+git: 8489e646e7a3df73faf587cfb1d9d63e8831b28f
 ---
 # Laravel AI SDK
 
@@ -3333,7 +3333,6 @@ $response = (new SalesCoach)->prompt(
 
 ```php
 use App\Ai\Agents\SalesCoach;
-use Laravel\Ai\Prompts\AgentPrompt;
 
 // Automatically generate a fixed response for every prompt...
 SalesCoach::fake();
@@ -3345,8 +3344,8 @@ SalesCoach::fake([
 ]);
 
 // Dynamically handle prompt responses based on the incoming prompt...
-SalesCoach::fake(function (AgentPrompt $prompt) {
-    return 'Response for: '.$prompt->prompt;
+SalesCoach::fake(function (string $prompt) {
+    return 'Response for: '.$prompt;
 });
 ```
 
