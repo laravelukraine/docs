@@ -1,5 +1,5 @@
 ---
-git: 7af733c0bc3491bcaa41efe25cf5a0cc535ac6e1
+git: 8489e646e7a3df73faf587cfb1d9d63e8831b28f
 ---
 # Laravel MCP
 
@@ -344,7 +344,7 @@ class WeatherServer extends Server
 <a name="tool-name-title-description"></a>
 #### Ім'я, заголовок і опис інструмента
 
-За замовчуванням ім'я та заголовок інструмента виводяться з імені класу. Наприклад, `CurrentWeatherTool` матиме ім'я `current-weather` і заголовок `Current Weather Tool`. Ви можете змінити ці значення атрибутами `Name` і `Title`:
+За замовчуванням ім'я та заголовок інструмента виводяться з імені класу. Наприклад, `CurrentWeatherTool` матиме ім'я `current-weather-tool` і заголовок `Current Weather Tool`. Ви можете змінити ці значення атрибутами `Name` і `Title`:
 
 ```php
 use Laravel\Mcp\Server\Attributes\Name;
@@ -703,6 +703,31 @@ public function handle(Request $request): array
 }
 ```
 
+<a name="embedded-resource-responses"></a>
+#### Відповіді з вбудованим ресурсом
+
+Інструменти та промпти можуть вбудовувати вміст ресурсу прямо у свою відповідь за допомогою методу `embeddedResource`. URI, MIME-тип, анотації та вміст беруться з методу `handle` ресурсу, тому AI-клієнт отримує той самий вміст, що й під час читання ресурсу, але без окремого запиту:
+
+```php
+return Response::embeddedResource(WeatherGuidelinesResource::class);
+```
+
+Коли вбудовуєте [шаблон ресурсу](#resource-templates), передайте змінні шаблону другим аргументом. Анотації ресурсу також можна перевизначити за допомогою аргументу `annotations`:
+
+```php
+return Response::embeddedResource(UserFileResource::class, ['userId' => 42, 'fileId' => 'notes.md']);
+
+return Response::embeddedResource(WeatherGuidelinesResource::class, annotations: ['priority' => 0.9]);
+```
+
+Щоб вбудувати текстовий або бінарний вміст, який не належить до класу ресурсу, додайте до відповіді `text` або `blob` виклик методу `asResource`, передавши URI та необов'язковий MIME-тип:
+
+```php
+return Response::text($report)->asResource('file:///reports/weather.md', 'text/markdown');
+
+return Response::blob($radar)->asResource('file:///images/radar.png', 'image/png');
+```
+
 <a name="structured-responses"></a>
 #### Структуровані відповіді
 
@@ -848,7 +873,7 @@ class WeatherServer extends Server
 <a name="prompt-name-title-and-description"></a>
 #### Ім'я, заголовок і опис промпта
 
-За замовчуванням ім'я та заголовок промпта виводяться з імені класу. Наприклад, `DescribeWeatherPrompt` матиме ім'я `describe-weather` і заголовок `Describe Weather Prompt`. Ви можете змінити ці значення атрибутами `Name` і `Title`:
+За замовчуванням ім'я та заголовок промпта виводяться з імені класу. Наприклад, `DescribeWeatherPrompt` матиме ім'я `describe-weather-prompt` і заголовок `Describe Weather Prompt`. Ви можете змінити ці значення атрибутами `Name` і `Title`:
 
 ```php
 use Laravel\Mcp\Server\Attributes\Name;
@@ -1112,7 +1137,7 @@ class WeatherServer extends Server
 <a name="resource-name-title-and-description"></a>
 #### Ім'я, заголовок і опис ресурсу
 
-За замовчуванням ім'я та заголовок ресурсу виводяться з імені класу. Наприклад, `WeatherGuidelinesResource` матиме ім'я `weather-guidelines` і заголовок `Weather Guidelines Resource`. Ви можете змінити ці значення атрибутами `Name` і `Title`:
+За замовчуванням ім'я та заголовок ресурсу виводяться з імені класу. Наприклад, `WeatherGuidelinesResource` матиме ім'я `weather-guidelines-resource` і заголовок `Weather Guidelines Resource`. Ви можете змінити ці значення атрибутами `Name` і `Title`:
 
 ```php
 use Laravel\Mcp\Server\Attributes\Name;
@@ -1249,7 +1274,7 @@ class UserProfileResource extends Resource implements HasUriTemplate
 
 Кожен ресурс ідентифікується унікальним URI і має пов'язаний MIME-тип, який допомагає AI-клієнтам зрозуміти формат ресурсу.
 
-За замовчуванням URI ресурсу генерується на основі його імені, тож `WeatherGuidelinesResource` матиме URI `weather://resources/weather-guidelines`. MIME-тип за замовчуванням - `text/plain`.
+За замовчуванням URI ресурсу генерується на основі його імені, тож `WeatherGuidelinesResource` матиме URI `file://resources/weather-guidelines-resource`. MIME-тип за замовчуванням - `text/plain`.
 
 Ви можете змінити ці значення атрибутами `Uri` і `MimeType`:
 
@@ -1711,6 +1736,36 @@ class ReleaseChecklist extends Skill
 
 У `resources/list` з'являється лише `SKILL.md`, тоді як усі допоміжні файли директорії доступні для читання через `resources/read`. Файли, назва яких починається з крапки, і символічні посилання пропускаються, а кожна навичка обмежена 512 файлами та 16 MiB.
 
+Якщо ваші навички зберігаються не на диску, а, наприклад, у базі даних, ви можете визначити їх за вмістом методом `Skill::make`. Frontmatter файлу `SKILL.md` генерується з наданих назви й опису, а ключі масиву `files` - це шляхи допоміжних файлів усередині навички. Оскільки властивість `$skills` зчитується після виконання методу `boot` вашого сервера, ви можете формувати список для кожного запиту:
+
+```php
+use App\Models\SkillRecord;
+use Laravel\Mcp\Server;
+use Laravel\Mcp\Server\Skill;
+
+class ProjectServer extends Server
+{
+    /**
+     * Bootstrap the server.
+     */
+    protected function boot(): void
+    {
+        $this->skills = SkillRecord::all()
+            ->map(fn (SkillRecord $record) => Skill::make(
+                name: $record->name,
+                description: $record->description,
+                instructions: $record->instructions,
+                files: [
+                    'references/checklist.md' => $record->checklist,
+                ],
+            ))
+            ->all();
+    }
+}
+```
+
+Навички, визначені через `Skill::make`, доступні за адресою `skill://{name}/SKILL.md` і підпорядковуються тим самим правилам іменування та обмеженням, що й директорії навичок.
+
 <a name="metadata"></a>
 ## Метадані
 
@@ -1840,6 +1895,20 @@ public function handle(Request $request): Response
 ```
 
 Об'єкти можливостей, оголошені як масиви (включно з порожніми об'єктами, як-от `['sampling' => ['tools' => []]]`), вважаються `true`. Булеві прапорці можливостей повертаються так, як їх оголошено, тож `['roots' => ['listChanged' => true]]` повертає `true` для `roots.listChanged`, а `['sampling' => ['enabled' => false]]` повертає `false` для `sampling.enabled`.
+
+Оскільки ідентифікатори розширень, як-от `io.modelcontextprotocol/ui`, містять крапки, для перевірки того, чи оголосив клієнт розширення, слід використовувати метод `clientSupportsExtension`. Цей метод приймає випадок enum `Laravel\Mcp\Enums\Extension` або рядок з ідентифікатором розширення:
+
+```php
+use Laravel\Mcp\Enums\Extension;
+
+if ($request->clientSupportsExtension(Extension::Ui)) {
+    // ...
+}
+
+if ($request->clientSupportsExtension('io.modelcontextprotocol/tasks')) {
+    // ...
+}
+```
 
 <a name="authentication"></a>
 ## Автентифікація
@@ -2458,7 +2527,7 @@ $response->assertErrorCode(-32021, [
 Ви можете стверджувати, що відповідь містить певні метадані, методами `assertName()`, `assertTitle()` та `assertDescription()`:
 
 ```php
-$response->assertName('current-weather');
+$response->assertName('current-weather-tool');
 $response->assertTitle('Current Weather Tool');
 $response->assertDescription('Fetches the current weather forecast for a specified location.');
 ```

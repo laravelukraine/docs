@@ -1,5 +1,5 @@
 ---
-git: 684b0690a0e130679760bed789d7eae83987f6ab
+git: 3106604fb4a4a4c3c55dd6ffa63c47ea29f5ac14
 ---
 # Eloquent: зв'язки
 
@@ -1731,12 +1731,11 @@ $posts = Post::whereRelation(
 )->get();
 ```
 
-> [!WARNING]
-> На відміну від методу `where` конструктора запитів, коли оператор не вказано, методи `whereRelation`, `orWhereRelation`, `whereMorphRelation` та `orWhereMorphRelation` можуть інтерпретувати значення на кшталт `<>` як оператор. Коли значення надходить від користувача, завжди вказуйте оператор явно:
->
-> ```php
-> $posts = Post::whereRelation('comments', 'author_id', '=', $request->input('author'))->get();
-> ```
+На відміну від методу `where` конструктора запитів, коли оператор не вказано, методи `whereRelation`, `orWhereRelation`, `whereDoesntHaveRelation`, `orWhereDoesntHaveRelation`, `whereMorphRelation`, `orWhereMorphRelation`, `whereMorphDoesntHaveRelation` та `orWhereMorphDoesntHaveRelation` можуть інтерпретувати значення на кшталт `<>` як оператор. Коли значення надходить від користувача, завжди вказуйте оператор явно:
+
+```php
+$posts = Post::whereRelation('comments', 'author_id', '=', $request->input('author'))->get();
+```
 
 <a name="querying-relationship-absence"></a>
 ### Запити за відсутністю зв'язку

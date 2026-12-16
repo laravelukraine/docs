@@ -1,5 +1,5 @@
 ---
-git: 3690db0072b78d6383bc8f75f62b623d7dc63db0
+git: 3106604fb4a4a4c3c55dd6ffa63c47ea29f5ac14
 ---
 # Обробка зображень
 
@@ -384,23 +384,24 @@ class VipsDriver implements Driver
 }
 ```
 
-> [!NOTE]
-> Щоб краще зрозуміти, як реалізувати власний драйвер зображень, перегляньте вбудований клас фреймворку `Illuminate\Image\Drivers\InterventionDriver`.
+Щойно ви реалізували власний драйвер, зареєструйте його методом `extend` фасаду `Image`. Зазвичай це роблять у методі `boot` сервіс-провайдера. Якщо ваш застосунок використовує воркери черги, реєструйте власні драйвери через `Image::resolved()`, щоб їх було застосовано повторно після скидання scoped-екземплярів між завданнями:
 
-Щойно ви реалізували власний драйвер, зареєструйте його методом `extend` фасаду `Image`. Зазвичай це роблять у методі `boot` сервіс-провайдера:
 
 ```php
 use App\Images\VipsDriver;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\Facades\Image;
+use Illuminate\Image\ImageManager;
 
 /**
  * Bootstrap any application services.
  */
 public function boot(): void
 {
-    Image::extend('vips', function (Application $app) {
-        return new VipsDriver;
+    Image::resolved(function (ImageManager $images) {
+        $images->extend('vips', function (Application $app) {
+            return new VipsDriver;
+        });
     });
 }
 ```
@@ -441,15 +442,18 @@ class Pixelate implements Transformation
 }
 ```
 
-Далі зареєструйте обробник для перетворення й драйвера методом `transformUsing` фасаду `Image`. Зазвичай це роблять у методі `boot` сервіс-провайдера:
+Далі зареєструйте обробник для перетворення й драйвера методом `transformUsing` фасаду `Image`. Зазвичай це роблять у методі `boot` сервіс-провайдера. Якщо ваш застосунок використовує воркери черги, реєструйте обробники перетворень через `Image::resolved()`, щоб вони застосовувалися повторно після скидання scoped-екземплярів між завданнями:
 
 ```php
 use App\Images\Transformations\Pixelate;
+use Illuminate\Image\ImageManager;
 use Illuminate\Support\Facades\Image;
 use Intervention\Image\Interfaces\ImageInterface;
 
-Image::transformUsing('gd', Pixelate::class, function (ImageInterface $image, Pixelate $transformation) {
-    return $image->pixelate($transformation->size);
+Image::resolved(function (ImageManager $images) {
+    $images->transformUsing('gd', Pixelate::class, function (ImageInterface $image, Pixelate $transformation) {
+        return $image->pixelate($transformation->size);
+    });
 });
 ```
 
