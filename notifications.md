@@ -1,5 +1,5 @@
 ---
-git: b6c6fc10d6904feec3081664ce82c6c936bdf730
+git: 4c2f4ae2ad759abdda436bfb0abaa62c6213c5e6
 ---
 # Сповіщення
 
@@ -212,6 +212,9 @@ public function withDelay(object $notifiable): array
     ];
 }
 ```
+
+> [!WARNING]
+> Сервіс черг Amazon SQS має максимальний час затримки 15 хвилин.
 
 <a name="customizing-the-notification-queue-connection"></a>
 #### Налаштування підключення черги сповіщень
