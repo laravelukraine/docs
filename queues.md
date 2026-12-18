@@ -1,5 +1,5 @@
 ---
-git: 3690db0072b78d6383bc8f75f62b623d7dc63db0
+git: 4c2f4ae2ad759abdda436bfb0abaa62c6213c5e6
 ---
 # Черги
 
@@ -3004,6 +3004,9 @@ class ProcessPodcast implements ShouldQueue
     // ...
 }
 ```
+
+> [!NOTE]
+> Під час використання Amazon SQS затримка перед повтором завдання може сягати 12 годин.
 
 <a name="cleaning-up-after-failed-jobs"></a>
 ### Прибирання після невдалих завдань

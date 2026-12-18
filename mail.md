@@ -1,5 +1,5 @@
 ---
-git: da6fca26b4cb1d548f09cb6c4e531bfabbfd0a7e
+git: 4c2f4ae2ad759abdda436bfb0abaa62c6213c5e6
 ---
 # Пошта
 
@@ -1030,6 +1030,9 @@ Mail::to($request->user())
     ->bcc($evenMoreUsers)
     ->later(now()->plus(minutes: 10), new OrderShipped($order));
 ```
+
+> [!WARNING]
+> Сервіс черг Amazon SQS має максимальний час затримки 15 хвилин.
 
 <a name="pushing-to-specific-queues"></a>
 #### Відправка в конкретні черги
