@@ -1,5 +1,5 @@
 ---
-git: 4c2f4ae2ad759abdda436bfb0abaa62c6213c5e6
+git: 003cfc05e6b29f3bad9dda396cf9875e9fa0a4d3
 ---
 # Черги
 
@@ -3568,6 +3568,16 @@ Bus::assertBatched(function (PendingBatch $batch) {
         fn (ProcessCsvRow $job) => $job->row === 3,
     ]);
 });
+```
+
+Якщо вам потрібно лише перевірити, що задане завдання було диспетчеризовано в межах пакета, скористайтеся методом `assertBatchedJob`. Цей метод шукає завдання в кожному диспетчеризованому пакеті, включно із завданнями в ланцюжках. Як і методу `assertDispatched`, йому можна передати ціле число, щоб перевірити, що завдання було додано в пакет задану кількість разів, масив очікуваних значень властивостей або замикання, яке отримує екземпляр завдання:
+
+```php
+Bus::assertBatchedJob(ProcessCsvRow::class, 3);
+
+Bus::assertBatchedJob(ProcessCsvRow::class, ['row' => 1]);
+
+Bus::assertBatchedJob(fn (ProcessCsvRow $job) => $job->row === 2);
 ```
 
 Метод `assertBatchCount` дозволяє перевірити, що диспетчеризовано задану кількість пакетів:

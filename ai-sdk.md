@@ -1,5 +1,5 @@
 ---
-git: 8489e646e7a3df73faf587cfb1d9d63e8831b28f
+git: 003cfc05e6b29f3bad9dda396cf9875e9fa0a4d3
 ---
 # Laravel AI SDK
 
@@ -607,6 +607,16 @@ $response->conversationId;
 $response->userMessageId;
 $response->assistantMessageId;
 ```
+
+За замовчуванням AI SDK генерує заголовок для кожної нової розмови, роблячи додатковий запит до ШІ. Якщо ви хочете вимкнути генерацію заголовків розмов за допомогою ШІ, встановіть для опції конфігурації `ai.conversations.generate_title` значення `false` у файлі конфігурації `config/ai.php` вашого застосунку:
+
+```php
+'conversations' => [
+    'generate_title' => false,
+],
+```
+
+Коли генерацію заголовків розмов за допомогою ШІ вимкнено, замість неї як заголовок розмови використовуватиметься скорочена версія початкового промпту.
 
 <a name="conversation-participants"></a>
 #### Учасники розмови
