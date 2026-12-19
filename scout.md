@@ -1,5 +1,5 @@
 ---
-git: 8395f2aa9fbc716b64e65846daf634b6c17ea97f
+git: 003cfc05e6b29f3bad9dda396cf9875e9fa0a4d3
 ---
 # Laravel Scout
 
@@ -121,6 +121,21 @@ Scout::removeFromSearchUsing(RemoveFromSearchUniquely::class);
 
 Ці завдання використовують [блокування унікальних завдань](/docs/{{version}}/queues#unique-jobs) у Laravel, щоб не відправляти дублікати операцій індексування для тих самих записів моделі, доки відповідне завдання вже стоїть у черзі.
 
+<a name="job-attempts-and-backoff"></a>
+#### Спроби виконання завдань і затримка перед повтором
+
+Іноді пошукові рушії можуть бути недоступні або відповідати надто повільно, через що завдання індексування Scout завершуються помилкою. Щоб дати пошуковому рушію час відновитися, ви можете налаштувати [максимальну кількість спроб](/docs/{{version}}/queues#max-attempts), [затримку перед повтором](/docs/{{version}}/queues#dealing-with-failed-jobs) та [максимальну кількість винятків](/docs/{{version}}/queues#max-exceptions) для завдань `MakeSearchable` і `RemoveFromSearch`, додавши опцію `jobs` до файлу конфігурації `config/scout.php`:
+
+```php
+'jobs' => [
+    'tries' => 3,
+    'backoff' => [1, 5, 10],
+    'max_exceptions' => 2,
+],
+```
+
+Якщо ви зареєстрували власні класи завдань за допомогою методів `Scout::makeSearchableUsing` або `Scout::removeFromSearchUsing`, значення `tries`, `backoff` чи `maxExceptions`, визначені в цих класах, матимуть пріоритет над цими опціями.
+
 <a name="driver-prerequisites"></a>
 ## Передумови для драйверів
 
@@ -234,6 +249,47 @@ class Post extends Model
 }
 ```
 
+Крім того, ви можете перелічити поля моделі для пошуку за допомогою атрибута `SearchUsing`. Scout сам збере масив для пошуку з цих полів, тож метод `toSearchableArray` визначати не потрібно. Атрибути пов'язаних моделей можна додати через «крапкову» нотацію, а значення всередині JSON-стовпців - через оператор `->`:
+
+```php
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Laravel\Scout\Attributes\SearchUsing;
+use Laravel\Scout\Searchable;
+
+#[SearchUsing(['title', 'body', 'meta->subtitle', 'author.name', 'tags.name'])]
+class Post extends Model
+{
+    use Searchable;
+}
+```
+
+Масив для пошуку цієї моделі міститиме `title` і `body` допису, `subtitle` із JSON-стовпця `meta`, ім'я автора та список назв тегів допису. Перш ніж індексувати моделі, Scout жадібно завантажить зв'язки `author` і `tags`. Якщо ви використовуєте [рушій database](#database-engine), пошук по пов'язаних полях виконується запитом «where exists» до таблиці пов'язаної моделі.
+
+Атрибут `SearchUsing` успадковується, тож пошук у моделях, які розширюють `Post`, відбуватиметься за тими самими полями.
+
+Пов'язані поля та поля з JSON індексуються як вкладені об'єкти, тому масив для пошуку вище містить об'єкт `author` із ключем `name`. Якщо ви хочете індексувати поле під плоскою назвою, задайте йому аліас за допомогою рядкового ключа:
+
+```php
+#[SearchUsing(['title', 'body', 'subtitle' => 'meta->subtitle', 'author' => 'author.name', 'tags' => 'tags.name'])]
+class Post extends Model
+{
+    use Searchable;
+}
+```
+
+Поле з аліасом індексується під своїм аліасом, тож масив для пошуку цієї моделі містить ключі `subtitle`, `author` і `tags`. Аліас можна використовувати в [умовах where](#where-clauses) на будь-якому рушії та скрізь, де приймається шлях до поля, наприклад в атрибуті `SearchUsingPrefix`. Якщо ви використовуєте рушій database або collection, Scout перетворює умову where за аліасом на запит до пов'язаної моделі чи JSON-стовпця:
+
+```php
+$posts = Post::search('Laravel')->where('author', 'Taylor Otwell')->get();
+```
+
+> [!NOTE]
+> Сторонні рушії можуть фільтрувати лише за полями з масиву для пошуку моделі, тому кожне поле, за яким ви фільтруєте, має бути вказане в атрибуті `SearchUsing`.
+
 <a name="configuring-search-engines-per-model"></a>
 #### Налаштування рушіїв для моделей
 
@@ -328,6 +384,24 @@ public function toSearchableArray(): array
     ];
 }
 ```
+
+Ці атрибути також можна призначити класу моделі поряд з атрибутом [SearchUsing](#configuring-searchable-data). Якщо той самий атрибут призначено і методу `toSearchableArray`, пріоритет має атрибут методу:
+
+```php
+use Laravel\Scout\Attributes\SearchUsing;
+use Laravel\Scout\Attributes\SearchUsingFullText;
+use Laravel\Scout\Attributes\SearchUsingPrefix;
+
+#[SearchUsing(['id', 'name', 'email', 'bio', 'company.name'])]
+#[SearchUsingPrefix(['id', 'email', 'company.name'])]
+#[SearchUsingFullText(['bio'])]
+class User extends Model
+{
+    use Searchable;
+}
+```
+
+Коли пошук іде по пов'язаному полю, наприклад `company.name`, Scout використовує стратегії пошуку пов'язаної моделі. Наприклад, якщо модель `Company` призначає атрибут `SearchUsingFullText` своєму стовпцю `name`, поле `company.name` шукатиметься за повнотекстовим індексом. Атрибут `SearchUsingPrefix` також можна призначити безпосередньо пов'язаному полю.
 
 > [!WARNING]
 > Перш ніж указувати, що стовпець має використовувати повнотекстові обмеження запиту, переконайтеся, що йому призначено [повнотекстовий індекс](/docs/{{version}}/migrations#available-index-types).
