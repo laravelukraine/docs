@@ -1,5 +1,5 @@
 ---
-git: 684b0690a0e130679760bed789d7eae83987f6ab
+git: 91d3eace84b2f26be4da2288a1ce5637074bb046
 ---
 # Стартові набори
 
@@ -20,6 +20,7 @@ git: 684b0690a0e130679760bed789d7eae83987f6ab
     - [Увімкнення та вимкнення можливостей](#enabling-and-disabling-features)
     - [Налаштування створення користувача та скидання пароля](#customizing-actions)
     - [Двофакторна автентифікація](#two-factor-authentication)
+    - [Passkeys](#passkeys)
     - [Обмеження частоти](#rate-limiting)
 - [Команди](#teams)
 - [Автентифікація через WorkOS AuthKit](#workos)
@@ -413,6 +414,9 @@ use Laravel\Fortify\Features;
         'confirm' => true,
         'confirmPassword' => true,
     ]),
+    Features::passkeys([
+        'confirmPassword' => true,
+    ]),
 ],
 ```
 
@@ -462,6 +466,13 @@ public function create(array $input): User
 Стартові набори містять вбудовану двофакторну автентифікацію (2FA), що дозволяє користувачам захистити свої облікові записи будь-яким TOTP-сумісним застосунком-автентифікатором. 2FA увімкнено за замовчуванням через `Features::twoFactorAuthentication()` у конфігураційному файлі `config/fortify.php` вашого застосунку.
 
 Опція `confirm` вимагає від користувачів підтвердити код, перш ніж 2FA буде повністю увімкнено, а `confirmPassword` вимагає підтвердження пароля перед увімкненням чи вимкненням 2FA. Докладніше дивіться в [документації Fortify щодо двофакторної автентифікації](/docs/{{version}}/fortify#two-factor-authentication).
+
+<a name="passkeys"></a>
+### Passkeys
+
+Starter kits мають вбудовану підтримку passkeys, яка дозволяє користувачам входити за допомогою Face ID, Touch ID, Windows Hello або апаратного ключа безпеки замість пароля. За замовчуванням passkeys увімкнено через `Features::passkeys()` у файлі конфігурації `config/fortify.php` вашого застосунку.
+
+Опція `confirmPassword` вимагає підтвердження пароля, перш ніж користувач зареєструє або видалить passkey. Докладніше читайте в [документації Fortify про passkeys](/docs/{{version}}/fortify#passkeys).
 
 <a name="rate-limiting"></a>
 ### Обмеження частоти

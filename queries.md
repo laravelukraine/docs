@@ -1,5 +1,5 @@
 ---
-git: 684b0690a0e130679760bed789d7eae83987f6ab
+git: 91d3eace84b2f26be4da2288a1ce5637074bb046
 ---
 # База даних: конструктор запитів
 
@@ -1601,6 +1601,15 @@ DB::table('users')
 DB::table('users')
     ->where('votes', '>', 100)
     ->lockForUpdate()
+    ->get();
+```
+
+У PostgreSQL можна скористатися методом `lockForNoKeyUpdate`, щоб отримати слабше блокування «for no key update». Таке блокування так само не дає змінювати вибрані записи, але не блокує вставлення в інші таблиці, зовнішні ключі яких посилаються на ці записи. В інших базах даних цей метод поводиться так само, як `lockForUpdate`:
+
+```php
+DB::table('users')
+    ->where('votes', '>', 100)
+    ->lockForNoKeyUpdate()
     ->get();
 ```
 
