@@ -470,7 +470,7 @@ public function create(array $input): User
 <a name="passkeys"></a>
 ### Passkeys
 
-Starter kits мають вбудовану підтримку passkeys, яка дозволяє користувачам входити за допомогою Face ID, Touch ID, Windows Hello або апаратного ключа безпеки замість пароля. За замовчуванням passkeys увімкнено через `Features::passkeys()` у файлі конфігурації `config/fortify.php` вашого застосунку.
+Стартові набори мають вбудовану підтримку passkeys, яка дозволяє користувачам входити за допомогою Face ID, Touch ID, Windows Hello або апаратного ключа безпеки замість пароля. За замовчуванням passkeys увімкнено через `Features::passkeys()` у файлі конфігурації `config/fortify.php` вашого застосунку.
 
 Опція `confirmPassword` вимагає підтвердження пароля, перш ніж користувач зареєструє або видалить passkey. Докладніше читайте в [документації Fortify про passkeys](/docs/{{version}}/fortify#passkeys).
 
