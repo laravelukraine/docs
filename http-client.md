@@ -1,5 +1,5 @@
 ---
-git: dbb3ba7baa7fb6f646e0d183682182ffa92858af
+git: 003cfc05e6b29f3bad9dda396cf9875e9fa0a4d3
 ---
 # HTTP-клієнт
 
@@ -290,6 +290,7 @@ $response = Http::retry([100, 200])->post(/* ... */);
 За потреби ви можете передати методу `retry` третій аргумент. Ним має бути щось викликаєме, що визначає, чи справді слід робити повторні спроби. Наприклад, ви можете хотіти повторювати запит, лише якщо початковий запит натрапив на `ConnectionException`:
 
 ```php
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
 use Throwable;
 
