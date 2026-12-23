@@ -1,5 +1,5 @@
 ---
-git: 003cfc05e6b29f3bad9dda396cf9875e9fa0a4d3
+git: e53aa7b71f4c66be6412ee2f7c64c09819a607b6
 ---
 # Laravel AI SDK
 
@@ -106,6 +106,7 @@ DEEPSEEK_API_KEY=
 ELEVENLABS_API_KEY=
 GEMINI_API_KEY=
 GROQ_API_KEY=
+LARAVEL_CLOUD_MODEL_GATEWAY_API_KEY=
 MISTRAL_API_KEY=
 OLLAMA_API_KEY=
 OPENAI_API_KEY=
@@ -310,13 +311,13 @@ AI SDK підтримує різні провайдери для своїх мо
 
 | Feature | Providers |
 |---|---|
-| Text | OpenAI, OpenAI Compatible, Anthropic, Gemini, Azure, Bedrock, Groq, xAI, DeepSeek, Mistral, Ollama, OpenRouter, Cohere |
+| Text | OpenAI, OpenAI Compatible, Anthropic, Gemini, Azure, Bedrock, Groq, xAI, DeepSeek, Mistral, Ollama, OpenRouter, Cohere, Laravel Cloud |
 | Images | OpenAI, Gemini, xAI, Azure, Bedrock, OpenRouter |
 | TTS | OpenAI, ElevenLabs, Gemini, Mistral, OpenRouter |
 | STT | OpenAI, OpenAI Compatible, ElevenLabs, Groq, Mistral, Gemini, OpenRouter |
-| Embeddings | OpenAI, OpenAI Compatible, Gemini, Azure, Bedrock, Cohere, Mistral, Jina, VoyageAI, Ollama, OpenRouter |
+| Embeddings | OpenAI, OpenAI Compatible, Gemini, Azure, Bedrock, Cohere, Mistral, Jina, VoyageAI, Ollama, OpenRouter, Laravel Cloud |
 | Reranking | Cohere, Jina, VoyageAI, Bedrock, OpenRouter |
-| Classification | OpenAI, OpenAI Compatible, Gemini, TypeSafe, OpenRouter |
+| Classification | OpenAI, OpenAI Compatible, Gemini, TypeSafe, OpenRouter, Laravel Cloud |
 | Files | OpenAI, Anthropic, Gemini, Azure, OpenRouter |
 
 </div>
@@ -2127,8 +2128,26 @@ class SalesCoach implements Agent
 
 Альтернативно, автоматичне кешування Anthropic може бути ввімкнено через [опцію провайдера](#provider-options) `cache_control` верхнього рівня. Це розміщує одну точку розриву після останнього блоку запиту, тож точка розриву просувається в міру зростання розмови, і кожен хід зчитує попередні ходи з кешу. Обидва механізми можуть поєднуватися.
 
+Атрибут `CacheMessages` - це атрибутний еквівалент автоматичного кешування. Він розміщує точку розриву після останнього повідомлення, тож точка розриву просувається в міру зростання розмови, і приймає необов'язковий TTL `'1h'`. Його підтримують провайдери `anthropic`, `bedrock` та `openrouter`:
+
+```php
+use Laravel\Ai\Attributes\CacheMessages;
+use Laravel\Ai\Attributes\CacheToolDefinitions;
+
+#[CacheToolDefinitions]
+#[CacheMessages]
+class SalesCoach implements Agent
+{
+    use Promptable;
+
+    // ...
+}
+```
+
+Якщо ви також передасте `cache_control` верхнього рівня як опцію провайдера, вона матиме пріоритет над атрибутом `CacheMessages`.
+
 > [!WARNING]
-> Оскільки провайдери будують промпти в порядку інструменти, інструкції та повідомлення, кешування інструкцій протягом години також вимагає кешування визначень інструментів протягом години. Змішування цих двох викидає `InvalidArgumentException`.
+> Провайдери будують промпти в порядку інструменти, інструкції та повідомлення, тому точка розриву на одну годину не може йти після точки розриву з коротшим терміном життя. Наприклад, `#[CacheToolDefinitions('1h')]` разом із `#[CacheInstructions('5m')]` дозволено, а `#[CacheInstructions('1h')]` разом із `#[CacheToolDefinitions('5m')]` викидає `InvalidArgumentException`. Так само атрибут `CacheMessages` на одну годину або опція `cache_control` верхнього рівня викидає виняток, якщо ваші інструкції чи визначення інструментів кешуються менш ніж на годину.
 
 <a name="human-tool-approval"></a>
 ## Схвалення інструментів людиною
@@ -2892,7 +2911,7 @@ $result->meta->provider;
 <a name="classifying-images"></a>
 ### Класифікація зображень
 
-Під час використання провайдерів OpenAI, Gemini, TypeSafe, OpenRouter або сумісних з OpenAI зображення можна класифікувати разом із наданим вмістом, передавши їх другим аргументом до методу `of`. Зображення можна створити за допомогою тих самих [файлових класів, що використовуються для вкладень](#attachments):
+Під час використання провайдерів OpenAI, Gemini, TypeSafe, OpenRouter, Laravel Cloud або сумісних з OpenAI зображення можна класифікувати разом із наданим вмістом, передавши їх другим аргументом до методу `of`. Зображення можна створити за допомогою тих самих [файлових класів, що використовуються для вкладень](#attachments):
 
 ```php
 use Laravel\Ai\Classification;

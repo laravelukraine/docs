@@ -1,5 +1,5 @@
 ---
-git: b0b1c3e17c715880e0c380cd30061da6ca952c9d
+git: e53aa7b71f4c66be6412ee2f7c64c09819a607b6
 ---
 # Локалізація
 
@@ -216,6 +216,9 @@ echo __('messages.welcome', ['name' => 'dayle']);
 'welcome' => 'Welcome, :NAME', // Welcome, DAYLE
 'goodbye' => 'Goodbye, :Name', // Goodbye, Dayle
 ```
+
+> [!WARNING]
+> Функція `__` не екранує рядок перекладу чи значення замін. Коли ви виводите рядок перекладу в Blade-шаблоні, використовуйте синтаксис `{{ }}`, щоб вивід було екрановано. Директиви Blade `@lang` і `@choice` виводять рядок перекладу без екранування, як синтаксис `{!! !!}`, тож будь-які значення замін, які надав користувач, екрануйте самостійно: `@lang('messages.welcome', ['name' => e($user->name)])`.
 
 <a name="object-replacement-formatting"></a>
 #### Форматування підстановки об'єктів

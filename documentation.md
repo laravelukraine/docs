@@ -1,5 +1,5 @@
 ---
-git: dbb3ba7baa7fb6f646e0d183682182ffa92858af
+git: e53aa7b71f4c66be6412ee2f7c64c09819a607b6
 ---
 - ## Пролог
     - [Нотатки релізу](/docs/{{version}}/releases)
@@ -118,4 +118,4 @@ git: dbb3ba7baa7fb6f646e0d183682182ffa92858af
     - [Socialite](/docs/{{version}}/socialite)
     - [Telescope](/docs/{{version}}/telescope)
     - [Valet](/docs/{{version}}/valet)
-- [Документація API](https://api.laravel.com/docs/13.x)
+- [Документація API](https://api.laravel.com/docs/13.x/)
