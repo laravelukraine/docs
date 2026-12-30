@@ -1,5 +1,5 @@
 ---
-git: b94b890362111c44de223e09502c610a9d9f20d8
+git: ccf2a05e194315074f191b9a1257d6ed3d4710b8
 ---
 # Laravel Folio
 
