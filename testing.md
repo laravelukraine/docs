@@ -1,5 +1,5 @@
 ---
-git: 5e0a0edf75ca5f9ec60a27cece58fa9997958335
+git: ccf2a05e194315074f191b9a1257d6ed3d4710b8
 ---
 # Тестування: перші кроки
 
@@ -11,6 +11,7 @@ git: 5e0a0edf75ca5f9ec60a27cece58fa9997958335
     - [Звіт про покриття тестами](#reporting-test-coverage)
     - [Профілювання тестів](#profiling-tests)
 - [Кешування конфігурації](#configuration-caching)
+- [Кешування виявлення подій](#event-discovery-caching)
 
 <a name="introduction"></a>
 ## Вступ
@@ -281,3 +282,36 @@ class ConfigTest extends TestCase
     // ...
 }
 ```
+
+<a name="event-discovery-caching"></a>
+## Кешування виявлення подій
+
+Щоб Laravel не сканував шляхи [виявлення подій](/docs/{{version}}/events#event-discovery) вашого застосунку щоразу, коли завантажує застосунок для тесту, скористайтеся трейтом `Illuminate\Foundation\Testing\WithCachedEvents`. Тести, що використовують цей трейт, перевикористовують уже виявлених слухачів, збережених у пам'яті, в межах одного тестового процесу:
+
+```php tab=Pest
+<?php
+
+use Illuminate\Foundation\Testing\WithCachedEvents;
+
+pest()->use(WithCachedEvents::class);
+
+// ...
+```
+
+```php tab=PHPUnit
+<?php
+
+namespace Tests\Feature;
+
+use Illuminate\Foundation\Testing\WithCachedEvents;
+use Tests\TestCase;
+
+class EventTest extends TestCase
+{
+    use WithCachedEvents;
+
+    // ...
+}
+```
+
+Якщо ваші тести залежать від різних [динамічно виявлених слухачів](/docs/{{version}}/events#dynamic-event-discovery), не додавайте трейт до цих тестів, щоб Laravel щоразу виявляв їхніх слухачів.
